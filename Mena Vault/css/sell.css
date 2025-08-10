@@ -1,0 +1,256 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  font-family: 'Cairo', sans-serif;
+  background-color: #000;
+  color: white;
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+/* خلفية متحركة */
+.bg-effect {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #111 0%, #000 100%);
+  background-size: cover;
+  z-index: -1;
+  animation: pulse 8s infinite ease-in-out;
+  filter: blur(2px);
+}
+
+@keyframes pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+
+/* شريط التنقل */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  flex-direction: row-reverse;
+}
+
+.logo {
+  font-size: 2em;
+  color: #6e0080;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 8px;
+  text-shadow: 0 0 10px #6e0080;
+  transition: all 0.3s ease;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #6e0080;
+  text-shadow: 0 0 10px #6e0080;
+  transform: scale(1.1);
+}
+
+/* قسم المتجر */
+.store {
+  padding: 150px 30px 50px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.store h1 {
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  color: #6e0080;
+  text-align: center;
+  text-shadow: 0 0 15px #6e0080;
+}
+
+/* منتج */
+.product {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 0 10px #6e0080;
+  transition: transform 0.3s ease;
+}
+
+.product:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px #6e0080;
+}
+
+.product h2 {
+  font-size: 1.8em;
+  margin-bottom: 10px;
+  color: #ffb2ff;
+  text-shadow: 0 0 10px #6e0080;
+}
+
+.product p {
+  font-size: 1.1em;
+  color: #ccc;
+  margin-bottom: 10px;
+}
+.product img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 50px;
+  box-shadow: 0 0 10px #6e0080;
+  transition: transform 0.3s ease;
+}
+
+/* زر التحميل */
+.download {
+  display: inline-block;
+  padding: 10px 36px;
+  background-color: #6e0080;
+  color: rgb(255, 255, 255);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #6e0080;
+}
+
+.download:hover {
+  background-color: #50005f;
+  box-shadow: 0 0 20px #8c00a4;
+  transform: scale(1.05);
+}
+.logo-img {
+  width: 50px;
+  height: 50px;
+  margin-left: 10px;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+/* Footer Styles */
+    .footer {
+      padding: 40px 20px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(110, 0, 128, 0.3);
+      position: relative;
+      z-index: 50;
+    }
+
+    .footer p {
+      margin-bottom: 30px;
+      color: #ddd;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 5px rgba(110, 0, 128, 0.5);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* Properly Sized Social Media Buttons */
+    .social-btn {
+      display: inline-block;
+      width: 50px; /* Fixed size */
+      height: 50px; /* Fixed size */
+      transition: all 0.3s ease;
+      position: relative;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .social-btn img {
+      width: 100%; /* Fill the container */
+      height: 100%;
+      object-fit: contain;
+      transition: all 0.3s ease;
+      filter: brightness(0.9);
+      padding: 10px; /* Add padding around the icon */
+    }
+
+    /* Hover Effects */
+    .social-btn:hover {
+      transform: translateY(-5px) scale(1.15);
+      filter: drop-shadow(0 0 10px rgba(110, 0, 128, 0.8));
+    }
+
+    .social-btn:hover img {
+      filter: brightness(1.2);
+    }
+
+    /* Platform-specific colors */
+    .social-btn.facebook:hover {
+      background: rgba(59, 89, 152, 0.2);
+    }
+    
+    .social-btn.twitter:hover {
+      background: rgba(29, 161, 242, 0.2);
+    }
+    
+    .social-btn.instagram:hover {
+      background: rgba(225, 48, 108, 0.2);
+    }
+
+    /* Tooltip */
+    .social-btn::before {
+      content: attr(aria-label);
+      position: absolute;
+      bottom: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .social-btn:hover::before {
+      opacity: 1;
+      bottom: -40px;
+    }
+
+    /* Copyright Text */
+    .copyright {
+      margin-top: 40px;
+      color: #888;
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(110, 0, 128, 0.2);
+    }
